@@ -1,0 +1,84 @@
+# IoT Query MCP Server Configuration Example
+# Copy this file to config.yaml and adjust values
+
+mcp:
+  transport: stdio   # stdio | sse
+  sse:
+    host: "0.0.0.0"
+    port: 8000
+  log_level: INFO
+
+database:
+  dialect: postgresql
+  host: your-cloud-host.postgres.database.azure.com
+  port: 5432
+  database: iot_db
+  user: readonly_user
+  password: ${PG_PASSWORD}  # Set via environment variable
+  sslmode: require
+  
+  min_pool_size: 2
+  max_pool_size: 10
+  
+  schemas_allowlist:
+    - raw_business_data
+    - raw_telematics_data
+  
+  statement_timeout_ms: 30000
+  default_limit: 500
+  max_limit: 5000
+
+guardrails:
+  deny_keywords:
+    - insert
+    - update
+    - delete
+    - drop
+    - alter
+    - create
+    - grant
+    - revoke
+    - truncate
+    - copy
+    - vacuum
+    - analyze
+    - pg_sleep
+    - dblink
+    - lo_import
+    - lo_export
+  
+  max_joins: 6
+  max_cte: 5
+  max_subqueries: 3
+  require_limit: true
+  block_select_star: false
+  block_system_catalogs: true
+
+models:
+  nl_to_sql:
+    provider: openai
+    name: gpt-4o-mini
+    base_url: https://api.openai.com/v1
+    api_key: ${OPENAI_API_KEY}
+    temperature: 0.0
+    max_tokens: 2048
+    max_fix_attempts: 3
+  
+  interpreter:
+    provider: openai
+    name: gpt-4o-mini
+    base_url: https://api.openai.com/v1
+    api_key: ${OPENAI_API_KEY}
+    temperature: 0.3
+    max_tokens: 1024
+
+observability:
+  log_sql: false
+  log_redaction: true
+  metrics: true
+
+cache:
+  schema_ttl_seconds: 600
+  table_description_ttl_seconds: 300
+  max_size: 1000
+

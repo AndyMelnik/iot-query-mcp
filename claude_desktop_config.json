@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "iot-query": {
+      "command": "python",
+      "args": ["-m", "iot_query.cli", "serve", "--config", "./config/config.yaml"],
+      "cwd": "/Users/andrewmel/CProjects/iot-mcp",
+      "env": {
+        "PG_HOST": "your-postgres-host.com",
+        "PG_PORT": "5432",
+        "PG_DATABASE": "iot_db",
+        "PG_USER": "readonly_user",
+        "PG_PASSWORD": "your-password",
+        "OPENAI_API_KEY": "your-openai-api-key",
+        "PYTHONPATH": "/Users/andrewmel/CProjects/iot-mcp/src"
+      }
+    }
+  }
+}
+
