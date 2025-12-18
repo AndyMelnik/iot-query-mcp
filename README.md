@@ -105,7 +105,9 @@ Then open http://localhost:8080 in your browser.
 
 ### Claude Desktop Integration
 
-Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_desktop_config.json`):
+Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_desktop_config.json`).
+
+See [claude_desktop_config.example.json](claude_desktop_config.example.json) for a template:
 
 ```json
 {
