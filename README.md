@@ -4,7 +4,9 @@
 [![MCP](https://img.shields.io/badge/MCP-Compatible-green.svg)](https://modelcontextprotocol.io/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-A Model Context Protocol (MCP) server for safe, read-only natural language querying of PostgreSQL databases. Designed for IoT/Telematics data analysis.
+A Model Context Protocol (MCP) server for safe, read-only natural language querying of Navixy IoT Query databases and designed for smooth data analysis.
+
+Learn more anout [Navixy IoT Query](https://www.navixy.com/docs/analytics)!
 
 > *Inspired by [XiYan-SQL](https://github.com/XGenerationLab/XiYan-SQL) Text-to-SQL research.*
 
